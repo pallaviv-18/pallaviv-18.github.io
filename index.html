@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Pallavi | Portfolio</title>
 
   <style>
+
     * {
       margin: 0;
       padding: 0;
@@ -14,383 +16,594 @@
     }
 
     body {
-      font-family: "Segoe UI", sans-serif;
-      color: white;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 10% 20%, #6c5ce7 0, transparent 30%),
-        radial-gradient(circle at 90% 10%, #00cec9 0, transparent 30%),
-        radial-gradient(circle at 50% 90%, #0984e3 0, transparent 30%),
-        #0b1020;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #050505;
+      color: #fff;
       overflow-x: hidden;
     }
 
-    /* Floating background circles */
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      filter: blur(80px);
-      z-index: -1;
-    }
+    /* ================= BACKGROUND ================= */
 
     body::before {
-      background: #a855f7;
-      top: 15%;
-      left: -100px;
+      content: "";
+      position: fixed;
+      inset: 0;
+
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: -2;
     }
 
-    body::after {
+    .orb {
+      position: fixed;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.35;
+      z-index: -1;
+      animation: float 8s infinite alternate ease-in-out;
+    }
+
+    .orb.one {
+      background: #7c3aed;
+      top: 10%;
+      left: -150px;
+    }
+
+    .orb.two {
       background: #06b6d4;
-      bottom: 5%;
-      right: -100px;
+      right: -150px;
+      top: 50%;
+      animation-delay: 2s;
     }
 
-    /* Glass Effect */
-    .glass {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    .orb.three {
+      background: #ec4899;
+      bottom: -150px;
+      left: 40%;
+      animation-delay: 4s;
     }
 
-    /* Navbar */
+    @keyframes float {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-70px);
+      }
+    }
+
+
+    /* ================= NAVBAR ================= */
+
     nav {
       position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 90%;
-      max-width: 1100px;
-      padding: 15px 25px;
-      border-radius: 20px;
-      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+
+      padding: 25px 7%;
+
       display: flex;
       justify-content: space-between;
       align-items: center;
+
+      z-index: 100;
     }
 
     .logo {
       font-size: 24px;
       font-weight: bold;
+      letter-spacing: -1px;
     }
 
     .logo span {
-      color: #67e8f9;
+      color: #a78bfa;
     }
 
     nav ul {
       display: flex;
+      gap: 35px;
       list-style: none;
-      gap: 25px;
     }
 
     nav a {
-      color: white;
       text-decoration: none;
+      color: #aaa;
+      font-size: 14px;
       transition: 0.3s;
     }
 
     nav a:hover {
-      color: #67e8f9;
+      color: white;
     }
 
-    /* Sections */
-    section {
-      width: 90%;
-      max-width: 1100px;
-      margin: auto;
-      padding: 110px 0 60px;
-    }
 
-    /* Hero */
-    #home {
+    /* ================= HERO ================= */
+
+    .hero {
       min-height: 100vh;
+
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
+
+      padding: 120px 7%;
     }
 
-    .hero-card {
-      padding: 60px 40px;
-      border-radius: 30px;
-      width: 100%;
+    .hero-content {
+      max-width: 900px;
     }
 
-    .profile {
-      width: 130px;
-      height: 130px;
-      margin: 0 auto 25px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 50px;
-      font-weight: bold;
-      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
-      border: 4px solid rgba(255,255,255,0.3);
+    .small-text {
+      color: #a78bfa;
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
     }
 
-    .hero-card h1 {
-      font-size: clamp(40px, 7vw, 75px);
-      margin-bottom: 10px;
+    .hero h1 {
+      font-size: clamp(60px, 10vw, 140px);
+      line-height: 0.9;
+      letter-spacing: -8px;
+      margin-bottom: 35px;
     }
 
-    .hero-card h1 span {
-      background: linear-gradient(90deg, #67e8f9, #c084fc);
+    .hero h1 span {
+      display: block;
+
+      background: linear-gradient(
+        90deg,
+        #fff,
+        #a78bfa,
+        #22d3ee,
+        #fff
+      );
+
+      background-size: 300%;
+
       -webkit-background-clip: text;
       color: transparent;
+
+      animation: gradientMove 5s infinite linear;
     }
 
-    .hero-card h2 {
-      font-weight: 400;
-      color: #dbeafe;
-      margin-bottom: 20px;
+    @keyframes gradientMove {
+      0% {
+        background-position: 0%;
+      }
+
+      100% {
+        background-position: 300%;
+      }
     }
 
-    .hero-card p {
-      max-width: 650px;
-      margin: auto;
-      color: #cbd5e1;
+    .hero p {
+      max-width: 600px;
+      color: #999;
+      font-size: 18px;
       line-height: 1.8;
     }
 
-    .buttons {
-      margin-top: 30px;
+    .hero-buttons {
+      margin-top: 40px;
+
       display: flex;
-      justify-content: center;
       gap: 15px;
-      flex-wrap: wrap;
     }
 
     .btn {
-      padding: 13px 25px;
-      border-radius: 12px;
+      padding: 15px 25px;
+
       text-decoration: none;
       color: white;
-      border: 1px solid rgba(255,255,255,0.2);
+
+      border: 1px solid #333;
+
       transition: 0.3s;
     }
 
     .btn.primary {
-      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      background: white;
+      color: black;
     }
 
     .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transform: translateY(-5px);
+      border-color: #a78bfa;
     }
 
-    /* Section Heading */
+
+    /* ================= SECTIONS ================= */
+
+    section {
+      padding: 120px 7%;
+    }
+
+    .section-number {
+      color: #a78bfa;
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
     .section-title {
-      text-align: center;
-      margin-bottom: 40px;
+      font-size: clamp(40px, 6vw, 80px);
+      letter-spacing: -4px;
+      margin-bottom: 60px;
     }
 
-    .section-title h2 {
-      font-size: 40px;
-      margin-bottom: 10px;
+
+    /* ================= ABOUT ================= */
+
+    .about {
+      max-width: 900px;
     }
 
-    .section-title p {
-      color: #cbd5e1;
+    .about p {
+      font-size: 28px;
+      line-height: 1.6;
+      color: #aaa;
     }
 
-    /* About */
-    .about-card {
-      padding: 35px;
-      border-radius: 25px;
-      line-height: 1.8;
-      color: #dbeafe;
+    .about strong {
+      color: white;
     }
 
-    /* Skills */
-    .skills-grid {
+
+    /* ================= SKILLS ================= */
+
+    .skills {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 20px;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+      gap: 1px;
+
+      background: #222;
+
+      border: 1px solid #222;
     }
 
     .skill {
-      padding: 25px;
-      border-radius: 20px;
-      text-align: center;
-      transition: 0.3s;
+      background: #050505;
+
+      padding: 35px 25px;
+
+      transition: 0.4s;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill::before {
+      content: "";
+
+      position: absolute;
+
+      width: 100px;
+      height: 100px;
+
+      background: #7c3aed;
+
+      filter: blur(60px);
+
+      opacity: 0;
+
+      transition: 0.4s;
+    }
+
+    .skill:hover::before {
+      opacity: 0.5;
     }
 
     .skill:hover {
-      transform: translateY(-8px);
-      background: rgba(255,255,255,0.14);
+      background: #0d0d0d;
+      transform: scale(1.03);
     }
 
     .skill h3 {
-      margin-bottom: 8px;
+      position: relative;
+      font-size: 20px;
     }
 
     .skill p {
-      color: #cbd5e1;
-      font-size: 14px;
+      position: relative;
+      color: #666;
+      margin-top: 10px;
     }
 
-    /* Projects */
-    .projects-grid {
+
+    /* ================= PROJECTS ================= */
+
+    .projects {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(300px, 1fr));
+
       gap: 25px;
     }
 
     .project {
+      min-height: 350px;
+
       padding: 30px;
-      border-radius: 25px;
-      transition: 0.3s;
+
+      border: 1px solid #222;
+
+      position: relative;
+
+      transition: 0.4s;
+
+      overflow: hidden;
     }
 
     .project:hover {
-      transform: translateY(-8px);
+      border-color: #7c3aed;
+      transform: translateY(-10px);
     }
 
-    .project-icon {
-      font-size: 40px;
-      margin-bottom: 20px;
+    .project-number {
+      font-size: 70px;
+      color: #151515;
+      font-weight: bold;
     }
 
     .project h3 {
-      margin-bottom: 12px;
+      font-size: 28px;
+      margin-top: 50px;
     }
 
     .project p {
-      color: #cbd5e1;
+      color: #777;
       line-height: 1.6;
-      margin-bottom: 20px;
+      margin-top: 15px;
     }
 
     .project a {
-      color: #67e8f9;
+      display: inline-block;
+
+      margin-top: 25px;
+
+      color: #a78bfa;
+
       text-decoration: none;
     }
 
-    /* Education */
-    .timeline {
-      display: grid;
-      gap: 20px;
+
+    /* ================= EDUCATION ================= */
+
+    .education {
+      border-left: 1px solid #333;
+      padding-left: 30px;
     }
 
-    .timeline-card {
-      padding: 25px;
-      border-radius: 20px;
+    .edu-item {
+      margin-bottom: 50px;
+      position: relative;
     }
 
-    .timeline-card h3 {
-      margin-bottom: 8px;
+    .edu-item::before {
+      content: "";
+
+      position: absolute;
+
+      width: 9px;
+      height: 9px;
+
+      background: #a78bfa;
+
+      border-radius: 50%;
+
+      left: -35px;
+      top: 7px;
+
+      box-shadow: 0 0 20px #a78bfa;
     }
 
-    .timeline-card p {
-      color: #cbd5e1;
+    .edu-item span {
+      color: #a78bfa;
+      font-size: 13px;
     }
 
-    /* Contact */
-    .contact-card {
-      padding: 40px;
-      border-radius: 25px;
-      text-align: center;
+    .edu-item h3 {
+      font-size: 25px;
+      margin: 10px 0;
     }
 
-    .contact-card p {
-      color: #cbd5e1;
-      margin: 15px 0 25px;
+    .edu-item p {
+      color: #777;
+    }
+
+
+    /* ================= CONTACT ================= */
+
+    .contact {
+      min-height: 70vh;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact h2 {
+      font-size: clamp(50px, 9vw, 120px);
+      letter-spacing: -7px;
+
+      background: linear-gradient(
+        90deg,
+        #fff,
+        #a78bfa,
+        #22d3ee
+      );
+
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .contact p {
+      color: #777;
+      margin: 30px 0;
+      font-size: 18px;
     }
 
     .socials {
       display: flex;
-      justify-content: center;
-      gap: 15px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
     .socials a {
-      padding: 12px 20px;
-      border-radius: 12px;
-      text-decoration: none;
       color: white;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
+      text-decoration: none;
+
+      padding-bottom: 5px;
+
+      border-bottom: 1px solid #555;
+
       transition: 0.3s;
     }
 
     .socials a:hover {
-      background: rgba(255,255,255,0.18);
-      transform: translateY(-3px);
+      color: #a78bfa;
+      border-color: #a78bfa;
     }
+
+
+    /* ================= FOOTER ================= */
 
     footer {
-      text-align: center;
-      padding: 30px;
-      color: #94a3b8;
+      padding: 30px 7%;
+
+      border-top: 1px solid #222;
+
+      display: flex;
+      justify-content: space-between;
+
+      color: #555;
+
+      font-size: 13px;
     }
 
-    /* Mobile */
-    @media (max-width: 700px) {
-      nav {
-        width: 94%;
-      }
+
+    /* ================= MOBILE ================= */
+
+    @media(max-width:700px) {
 
       nav ul {
         display: none;
       }
 
-      .hero-card {
-        padding: 45px 20px;
+      .hero h1 {
+        letter-spacing: -4px;
       }
 
-      section {
-        padding-top: 90px;
+      .about p {
+        font-size: 20px;
       }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: max-content;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 10px;
+      }
+
     }
+
   </style>
+
 </head>
+
 
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="glass">
-    <div class="logo">Pallavi<span>.</span></div>
+
+  <!-- BACKGROUND ORBS -->
+
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+
+  <!-- NAVIGATION -->
+
+  <nav>
+
+    <div class="logo">
+      Pallavi<span>.</span>
+    </div>
 
     <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
+
+      <li>
+        <a href="#about">About</a>
+      </li>
+
+      <li>
+        <a href="#skills">Skills</a>
+      </li>
+
+      <li>
+        <a href="#projects">Projects</a>
+      </li>
+
+      <li>
+        <a href="#education">Education</a>
+      </li>
+
+      <li>
+        <a href="#contact">Contact</a>
+      </li>
+
     </ul>
+
   </nav>
 
 
   <!-- HERO -->
-  <section id="home">
 
-    <div class="hero-card glass">
+  <section class="hero">
 
-      <div class="profile">P</div>
+    <div class="hero-content">
 
-      <h1>Hi, I'm <span>Pallavi</span></h1>
+      <div class="small-text">
+        Portfolio / 2026
+      </div>
 
-      <h2>B.Tech Student | Aspiring Data Scientist</h2>
+      <h1>
+        Hello,
+        <span>I'm Pallavi.</span>
+      </h1>
 
       <p>
-        I'm a passionate student interested in technology, programming,
-        data science and artificial intelligence. I love learning new
-        technologies and building meaningful projects.
+        B.Tech student exploring the world of
+        <strong>Data Science, AI/ML & Technology.</strong>
+        I build, learn and experiment with ideas that
+        turn into meaningful digital experiences.
       </p>
 
-      <div class="buttons">
-        <a href="#projects" class="btn primary">View My Projects</a>
-        <a href="#contact" class="btn glass">Contact Me</a>
+      <div class="hero-buttons">
+
+        <a href="#projects" class="btn primary">
+          Explore Projects
+        </a>
+
+        <a href="#contact" class="btn">
+          Let's Connect
+        </a>
+
       </div>
 
     </div>
@@ -399,27 +612,31 @@
 
 
   <!-- ABOUT -->
+
   <section id="about">
 
-    <div class="section-title">
-      <h2>About Me</h2>
-      <p>Get to know me</p>
+    <div class="section-number">
+      01 — ABOUT
     </div>
 
-    <div class="about-card glass">
+    <h2 class="section-title">
+      Who am I?
+    </h2>
+
+    <div class="about">
 
       <p>
-        I'm Pallavi, a B.Tech student at Sai University with a strong
-        interest in Computing, Data Science and AI/ML.
+        I'm <strong>Pallavi</strong>, a B.Tech student at
+        <strong>Sai University, Chennai.</strong>
       </p>
 
       <br>
 
       <p>
-        I'm currently developing my programming and problem-solving skills
-        through C, Python, Data Structures and Algorithms. My goal is to
-        continuously improve my technical skills, build real-world projects
-        and prepare for exciting opportunities in the technology industry.
+        I'm passionate about programming, problem solving,
+        data and artificial intelligence. Currently I'm
+        sharpening my skills in <strong>Python, C, DSA,
+        Web Development and AI/ML.</strong>
       </p>
 
     </div>
@@ -428,52 +645,56 @@
 
 
   <!-- SKILLS -->
+
   <section id="skills">
 
-    <div class="section-title">
-      <h2>My Skills</h2>
-      <p>Technologies I'm learning</p>
+    <div class="section-number">
+      02 — SKILLS
     </div>
 
-    <div class="skills-grid">
+    <h2 class="section-title">
+      Things I work with.
+    </h2>
 
-      <div class="skill glass">
-        <h3>🐍 Python</h3>
+    <div class="skills">
+
+      <div class="skill">
+        <h3>Python</h3>
         <p>Programming</p>
       </div>
 
-      <div class="skill glass">
-        <h3>💻 C</h3>
+      <div class="skill">
+        <h3>C</h3>
         <p>Programming</p>
       </div>
 
-      <div class="skill glass">
-        <h3>🧠 DSA</h3>
+      <div class="skill">
+        <h3>DSA</h3>
         <p>Problem Solving</p>
       </div>
 
-      <div class="skill glass">
-        <h3>🌐 HTML</h3>
+      <div class="skill">
+        <h3>HTML</h3>
         <p>Web Development</p>
       </div>
 
-      <div class="skill glass">
-        <h3>🎨 CSS</h3>
-        <p>Web Design</p>
+      <div class="skill">
+        <h3>CSS</h3>
+        <p>UI / UX</p>
       </div>
 
-      <div class="skill glass">
-        <h3>⚙️ Git</h3>
+      <div class="skill">
+        <h3>GitHub</h3>
         <p>Version Control</p>
       </div>
 
-      <div class="skill glass">
-        <h3>🤖 AI / ML</h3>
+      <div class="skill">
+        <h3>Data Science</h3>
         <p>Learning</p>
       </div>
 
-      <div class="skill glass">
-        <h3>📊 Data Science</h3>
+      <div class="skill">
+        <h3>AI / ML</h3>
         <p>Learning</p>
       </div>
 
@@ -483,69 +704,91 @@
 
 
   <!-- PROJECTS -->
+
   <section id="projects">
 
-    <div class="section-title">
-      <h2>Projects</h2>
-      <p>Some of my work</p>
+    <div class="section-number">
+      03 — PROJECTS
     </div>
 
-    <div class="projects-grid">
+    <h2 class="section-title">
+      Selected Work.
+    </h2>
 
-      <div class="project glass">
+    <div class="projects">
 
-        <div class="project-icon">🌱</div>
 
-        <h3>Agriculture Monitoring System</h3>
+      <div class="project">
+
+        <div class="project-number">
+          01
+        </div>
+
+        <h3>
+          Agriculture Monitoring
+        </h3>
 
         <p>
-          A console-based C project designed to monitor agricultural
-          resources using file handling, CRUD operations and data structures.
+          A C-based agriculture monitoring and farm
+          resource management system using file handling,
+          CRUD operations and data structures.
         </p>
 
         <a
           href="https://github.com/pallaviv-18/Agriculture__Monitoring.git"
           target="_blank">
-          View on GitHub →
+
+          GitHub ↗
+
         </a>
 
       </div>
 
 
-      <div class="project glass">
+      <div class="project">
 
-        <div class="project-icon">🚗</div>
+        <div class="project-number">
+          02
+        </div>
 
-        <h3>EV Dashboard & ADAS</h3>
+        <h3>
+          EV Dashboard
+        </h3>
 
         <p>
-          A project focused on a real-time electric vehicle dashboard
-          and Advanced Driver Assistance System warning features.
+          Real-time Electric Vehicle Dashboard and
+          ADAS Warning System project exploring
+          intelligent vehicle technologies.
         </p>
 
-        <a href="#" target="_blank">
-          View Project →
+        <a href="#">
+          View Project ↗
         </a>
 
       </div>
 
 
-      <div class="project glass">
+      <div class="project">
 
-        <div class="project-icon">💡</div>
+        <div class="project-number">
+          03
+        </div>
 
-        <h3>More Projects Coming</h3>
+        <h3>
+          Future Project
+        </h3>
 
         <p>
-          I'm continuously learning and building new projects in
-          Data Science, AI/ML and Web Development.
+          More experiments and projects in AI,
+          Data Science and Web Development coming soon.
         </p>
 
         <a href="#contact">
-          Stay Connected →
+          Stay Tuned ↗
         </a>
 
       </div>
+
 
     </div>
 
@@ -553,43 +796,50 @@
 
 
   <!-- EDUCATION -->
+
   <section id="education">
 
-    <div class="section-title">
-      <h2>Education</h2>
-      <p>My academic journey</p>
+    <div class="section-number">
+      04 — EDUCATION
     </div>
 
-    <div class="timeline">
+    <h2 class="section-title">
+      My Journey.
+    </h2>
 
-      <div class="timeline-card glass">
 
-        <h3>🎓 B.Tech</h3>
+    <div class="education">
 
-        <p>
-          Sai University, Chennai
-        </p>
+
+      <div class="edu-item">
+
+        <span>2025 — PRESENT</span>
+
+        <h3>
+          B.Tech — Sai University
+        </h3>
 
         <p>
           Computing & Data Science / AIML
         </p>
 
-        <p>
-          2025 – Present
-        </p>
-
       </div>
 
 
-      <div class="timeline-card glass">
+      <div class="edu-item">
 
-        <h3>🏫 Higher Secondary Education</h3>
+        <span>HIGHER SECONDARY</span>
 
-        <p>
+        <h3>
           Narayana
+        </h3>
+
+        <p>
+          Higher Secondary Education
         </p>
 
       </div>
+
 
     </div>
 
@@ -597,37 +847,41 @@
 
 
   <!-- CONTACT -->
-  <section id="contact">
 
-    <div class="section-title">
-      <h2>Let's Connect</h2>
-      <p>Feel free to reach out</p>
+  <section id="contact" class="contact">
+
+    <div class="section-number">
+      05 — CONTACT
     </div>
 
-    <div class="contact-card glass">
+    <h2>
+      Let's build<br>
+      something.
+    </h2>
 
-      <h3>Interested in connecting?</h3>
+    <p>
+      Have an idea, project or opportunity?
+      Let's connect.
+    </p>
 
-      <p>
-        I'm always interested in learning, collaborating and
-        working on interesting technology projects.
-      </p>
 
-      <div class="socials">
+    <div class="socials">
 
-        <a href="mailto:yourmail@gmail.com">
-          📧 Email
-        </a>
+      <a href="mailto:yourmail@gmail.com">
+        Email ↗
+      </a>
 
-        <a href="https://github.com/pallaviv-18" target="_blank">
-          💻 GitHub
-        </a>
+      <a
+        href="https://github.com/pallaviv-18"
+        target="_blank">
+        GitHub ↗
+      </a>
 
-        <a href="https://www.linkedin.com/" target="_blank">
-          🔗 LinkedIn
-        </a>
-
-      </div>
+      <a
+        href="https://linkedin.com/"
+        target="_blank">
+        LinkedIn ↗
+      </a>
 
     </div>
 
@@ -635,8 +889,17 @@
 
 
   <!-- FOOTER -->
+
   <footer>
-    © 2026 Pallavi. All Rights Reserved.
+
+    <span>
+      © 2026 Pallavi
+    </span>
+
+    <span>
+      Designed & Built with Code
+    </span>
+
   </footer>
 
 
