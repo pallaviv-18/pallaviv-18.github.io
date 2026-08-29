@@ -4,904 +4,623 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Pallavi | Portfolio</title>
+  <meta name="description"
+        content="Pallavi Varigonda - B.Tech Student, AI/ML Enthusiast and Developer">
 
-  <style>
+  <title>Pallavi Varigonda | AI/ML Portfolio</title>
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #050505;
-      color: #fff;
-      overflow-x: hidden;
-    }
-
-    /* ================= BACKGROUND ================= */
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-
-      background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-
-      background-size: 50px 50px;
-      pointer-events: none;
-      z-index: -2;
-    }
-
-    .orb {
-      position: fixed;
-      width: 350px;
-      height: 350px;
-      border-radius: 50%;
-      filter: blur(100px);
-      opacity: 0.35;
-      z-index: -1;
-      animation: float 8s infinite alternate ease-in-out;
-    }
-
-    .orb.one {
-      background: #7c3aed;
-      top: 10%;
-      left: -150px;
-    }
-
-    .orb.two {
-      background: #06b6d4;
-      right: -150px;
-      top: 50%;
-      animation-delay: 2s;
-    }
-
-    .orb.three {
-      background: #ec4899;
-      bottom: -150px;
-      left: 40%;
-      animation-delay: 4s;
-    }
-
-    @keyframes float {
-      from {
-        transform: translateY(0);
-      }
-
-      to {
-        transform: translateY(-70px);
-      }
-    }
-
-
-    /* ================= NAVBAR ================= */
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-
-      padding: 25px 7%;
-
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      z-index: 100;
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: bold;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: #a78bfa;
-    }
-
-    nav ul {
-      display: flex;
-      gap: 35px;
-      list-style: none;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #aaa;
-      font-size: 14px;
-      transition: 0.3s;
-    }
-
-    nav a:hover {
-      color: white;
-    }
-
-
-    /* ================= HERO ================= */
-
-    .hero {
-      min-height: 100vh;
-
-      display: flex;
-      align-items: center;
-
-      padding: 120px 7%;
-    }
-
-    .hero-content {
-      max-width: 900px;
-    }
-
-    .small-text {
-      color: #a78bfa;
-      font-size: 14px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 25px;
-    }
-
-    .hero h1 {
-      font-size: clamp(60px, 10vw, 140px);
-      line-height: 0.9;
-      letter-spacing: -8px;
-      margin-bottom: 35px;
-    }
-
-    .hero h1 span {
-      display: block;
-
-      background: linear-gradient(
-        90deg,
-        #fff,
-        #a78bfa,
-        #22d3ee,
-        #fff
-      );
-
-      background-size: 300%;
-
-      -webkit-background-clip: text;
-      color: transparent;
-
-      animation: gradientMove 5s infinite linear;
-    }
-
-    @keyframes gradientMove {
-      0% {
-        background-position: 0%;
-      }
-
-      100% {
-        background-position: 300%;
-      }
-    }
-
-    .hero p {
-      max-width: 600px;
-      color: #999;
-      font-size: 18px;
-      line-height: 1.8;
-    }
-
-    .hero-buttons {
-      margin-top: 40px;
-
-      display: flex;
-      gap: 15px;
-    }
-
-    .btn {
-      padding: 15px 25px;
-
-      text-decoration: none;
-      color: white;
-
-      border: 1px solid #333;
-
-      transition: 0.3s;
-    }
-
-    .btn.primary {
-      background: white;
-      color: black;
-    }
-
-    .btn:hover {
-      transform: translateY(-5px);
-      border-color: #a78bfa;
-    }
-
-
-    /* ================= SECTIONS ================= */
-
-    section {
-      padding: 120px 7%;
-    }
-
-    .section-number {
-      color: #a78bfa;
-      font-size: 13px;
-      letter-spacing: 3px;
-      margin-bottom: 15px;
-    }
-
-    .section-title {
-      font-size: clamp(40px, 6vw, 80px);
-      letter-spacing: -4px;
-      margin-bottom: 60px;
-    }
-
-
-    /* ================= ABOUT ================= */
-
-    .about {
-      max-width: 900px;
-    }
-
-    .about p {
-      font-size: 28px;
-      line-height: 1.6;
-      color: #aaa;
-    }
-
-    .about strong {
-      color: white;
-    }
-
-
-    /* ================= SKILLS ================= */
-
-    .skills {
-      display: grid;
-
-      grid-template-columns:
-        repeat(auto-fit, minmax(180px, 1fr));
-
-      gap: 1px;
-
-      background: #222;
-
-      border: 1px solid #222;
-    }
-
-    .skill {
-      background: #050505;
-
-      padding: 35px 25px;
-
-      transition: 0.4s;
-
-      position: relative;
-      overflow: hidden;
-    }
-
-    .skill::before {
-      content: "";
-
-      position: absolute;
-
-      width: 100px;
-      height: 100px;
-
-      background: #7c3aed;
-
-      filter: blur(60px);
-
-      opacity: 0;
-
-      transition: 0.4s;
-    }
-
-    .skill:hover::before {
-      opacity: 0.5;
-    }
-
-    .skill:hover {
-      background: #0d0d0d;
-      transform: scale(1.03);
-    }
-
-    .skill h3 {
-      position: relative;
-      font-size: 20px;
-    }
-
-    .skill p {
-      position: relative;
-      color: #666;
-      margin-top: 10px;
-    }
-
-
-    /* ================= PROJECTS ================= */
-
-    .projects {
-      display: grid;
-
-      grid-template-columns:
-        repeat(auto-fit, minmax(300px, 1fr));
-
-      gap: 25px;
-    }
-
-    .project {
-      min-height: 350px;
-
-      padding: 30px;
-
-      border: 1px solid #222;
-
-      position: relative;
-
-      transition: 0.4s;
-
-      overflow: hidden;
-    }
-
-    .project:hover {
-      border-color: #7c3aed;
-      transform: translateY(-10px);
-    }
-
-    .project-number {
-      font-size: 70px;
-      color: #151515;
-      font-weight: bold;
-    }
-
-    .project h3 {
-      font-size: 28px;
-      margin-top: 50px;
-    }
-
-    .project p {
-      color: #777;
-      line-height: 1.6;
-      margin-top: 15px;
-    }
-
-    .project a {
-      display: inline-block;
-
-      margin-top: 25px;
-
-      color: #a78bfa;
-
-      text-decoration: none;
-    }
-
-
-    /* ================= EDUCATION ================= */
-
-    .education {
-      border-left: 1px solid #333;
-      padding-left: 30px;
-    }
-
-    .edu-item {
-      margin-bottom: 50px;
-      position: relative;
-    }
-
-    .edu-item::before {
-      content: "";
-
-      position: absolute;
-
-      width: 9px;
-      height: 9px;
-
-      background: #a78bfa;
-
-      border-radius: 50%;
-
-      left: -35px;
-      top: 7px;
-
-      box-shadow: 0 0 20px #a78bfa;
-    }
-
-    .edu-item span {
-      color: #a78bfa;
-      font-size: 13px;
-    }
-
-    .edu-item h3 {
-      font-size: 25px;
-      margin: 10px 0;
-    }
-
-    .edu-item p {
-      color: #777;
-    }
-
-
-    /* ================= CONTACT ================= */
-
-    .contact {
-      min-height: 70vh;
-
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .contact h2 {
-      font-size: clamp(50px, 9vw, 120px);
-      letter-spacing: -7px;
-
-      background: linear-gradient(
-        90deg,
-        #fff,
-        #a78bfa,
-        #22d3ee
-      );
-
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .contact p {
-      color: #777;
-      margin: 30px 0;
-      font-size: 18px;
-    }
-
-    .socials {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .socials a {
-      color: white;
-      text-decoration: none;
-
-      padding-bottom: 5px;
-
-      border-bottom: 1px solid #555;
-
-      transition: 0.3s;
-    }
-
-    .socials a:hover {
-      color: #a78bfa;
-      border-color: #a78bfa;
-    }
-
-
-    /* ================= FOOTER ================= */
-
-    footer {
-      padding: 30px 7%;
-
-      border-top: 1px solid #222;
-
-      display: flex;
-      justify-content: space-between;
-
-      color: #555;
-
-      font-size: 13px;
-    }
-
-
-    /* ================= MOBILE ================= */
-
-    @media(max-width:700px) {
-
-      nav ul {
-        display: none;
-      }
-
-      .hero h1 {
-        letter-spacing: -4px;
-      }
-
-      .about p {
-        font-size: 20px;
-      }
-
-      .hero-buttons {
-        flex-direction: column;
-        width: max-content;
-      }
-
-      footer {
-        flex-direction: column;
-        gap: 10px;
-      }
-
-    }
-
-  </style>
-
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
+<!-- Background -->
+<div class="background-glow glow-1"></div>
+<div class="background-glow glow-2"></div>
 
-  <!-- BACKGROUND ORBS -->
+<!-- ================= NAVBAR ================= -->
 
-  <div class="orb one"></div>
-  <div class="orb two"></div>
-  <div class="orb three"></div>
+<header class="navbar">
 
-
-  <!-- NAVIGATION -->
+  <a href="#home" class="logo">
+    P<span>.</span>
+  </a>
 
   <nav>
-
-    <div class="logo">
-      Pallavi<span>.</span>
-    </div>
-
-    <ul>
-
-      <li>
-        <a href="#about">About</a>
-      </li>
-
-      <li>
-        <a href="#skills">Skills</a>
-      </li>
-
-      <li>
-        <a href="#projects">Projects</a>
-      </li>
-
-      <li>
-        <a href="#education">Education</a>
-      </li>
-
-      <li>
-        <a href="#contact">Contact</a>
-      </li>
-
-    </ul>
-
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
   </nav>
 
+  <a href="resume.pdf" download class="resume-nav">
+    Resume ↗
+  </a>
 
-  <!-- HERO -->
+</header>
 
-  <section class="hero">
 
-    <div class="hero-content">
+<main>
 
-      <div class="small-text">
-        Portfolio / 2026
+<!-- ================= HERO ================= -->
+
+<section id="home" class="container">
+
+  <div class="bento hero-grid">
+
+    <!-- Main Hero -->
+    <article class="card hero-card reveal">
+
+      <div class="status">
+        <span></span>
+        AVAILABLE FOR OPPORTUNITIES
       </div>
 
       <h1>
-        Hello,
-        <span>I'm Pallavi.</span>
+        Hi, I'm
+        <span>Pallavi.</span>
+        <br>
+        Building my future in
+        <em>AI & ML.</em>
       </h1>
 
-      <p>
-        B.Tech student exploring the world of
-        <strong>Data Science, AI/ML & Technology.</strong>
-        I build, learn and experiment with ideas that
-        turn into meaningful digital experiences.
+      <p class="hero-description">
+        I'm a B.Tech student at Sai University passionate about
+        Artificial Intelligence, Machine Learning, programming,
+        data and building practical technology solutions.
       </p>
 
       <div class="hero-buttons">
 
-        <a href="#projects" class="btn primary">
-          Explore Projects
+        <a href="#projects" class="primary-button">
+          View Projects →
         </a>
 
-        <a href="#contact" class="btn">
-          Let's Connect
+        <a href="mailto:vpallavi2132008@gmail.com"
+           class="secondary-button">
+          Contact Me
         </a>
 
       </div>
 
-    </div>
-
-  </section>
+    </article>
 
 
-  <!-- ABOUT -->
+    <!-- Profile Card -->
+    <article class="card profile-card reveal">
 
-  <section id="about">
+      <div class="profile-circle">
+        <div>P</div>
+      </div>
 
-    <div class="section-number">
-      01 — ABOUT
-    </div>
-
-    <h2 class="section-title">
-      Who am I?
-    </h2>
-
-    <div class="about">
+      <h2>Pallavi Varigonda</h2>
 
       <p>
-        I'm <strong>Pallavi</strong>, a B.Tech student at
-        <strong>Sai University, Chennai.</strong>
+        B.Tech Student<br>
+        AI/ML Enthusiast
       </p>
 
-      <br>
+      <div class="social-buttons">
 
-      <p>
-        I'm passionate about programming, problem solving,
-        data and artificial intelligence. Currently I'm
-        sharpening my skills in <strong>Python, C, DSA,
-        Web Development and AI/ML.</strong>
-      </p>
-
-    </div>
-
-  </section>
-
-
-  <!-- SKILLS -->
-
-  <section id="skills">
-
-    <div class="section-number">
-      02 — SKILLS
-    </div>
-
-    <h2 class="section-title">
-      Things I work with.
-    </h2>
-
-    <div class="skills">
-
-      <div class="skill">
-        <h3>Python</h3>
-        <p>Programming</p>
-      </div>
-
-      <div class="skill">
-        <h3>C</h3>
-        <p>Programming</p>
-      </div>
-
-      <div class="skill">
-        <h3>DSA</h3>
-        <p>Problem Solving</p>
-      </div>
-
-      <div class="skill">
-        <h3>HTML</h3>
-        <p>Web Development</p>
-      </div>
-
-      <div class="skill">
-        <h3>CSS</h3>
-        <p>UI / UX</p>
-      </div>
-
-      <div class="skill">
-        <h3>GitHub</h3>
-        <p>Version Control</p>
-      </div>
-
-      <div class="skill">
-        <h3>Data Science</h3>
-        <p>Learning</p>
-      </div>
-
-      <div class="skill">
-        <h3>AI / ML</h3>
-        <p>Learning</p>
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- PROJECTS -->
-
-  <section id="projects">
-
-    <div class="section-number">
-      03 — PROJECTS
-    </div>
-
-    <h2 class="section-title">
-      Selected Work.
-    </h2>
-
-    <div class="projects">
-
-
-      <div class="project">
-
-        <div class="project-number">
-          01
-        </div>
-
-        <h3>
-          Agriculture Monitoring
-        </h3>
-
-        <p>
-          A C-based agriculture monitoring and farm
-          resource management system using file handling,
-          CRUD operations and data structures.
-        </p>
-
-        <a
-          href="https://github.com/pallaviv-18/Agriculture__Monitoring.git"
-          target="_blank">
-
+        <a href="https://github.com/pallaviv-18"
+           target="_blank">
           GitHub ↗
+        </a>
 
+        <a href="https://www.linkedin.com/in/pallavi-varigonda-20a8513aa/"
+           target="_blank">
+          LinkedIn ↗
         </a>
 
       </div>
 
+    </article>
 
-      <div class="project">
 
-        <div class="project-number">
-          02
+    <!-- Focus -->
+    <article class="card small-card reveal">
+
+      <small>CURRENT FOCUS</small>
+
+      <h2>AI / ML</h2>
+
+      <p>
+        Learning · Building · Improving
+      </p>
+
+    </article>
+
+
+    <!-- University -->
+    <article class="card small-card reveal">
+
+      <small>EDUCATION</small>
+
+      <h3>Sai University</h3>
+
+      <p>
+        B.Tech · CGPA 8.5
+      </p>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="section">
+
+  <div class="section-heading">
+    <span>01</span>
+    <h2>About Me</h2>
+  </div>
+
+  <div class="bento about-grid">
+
+    <article class="card about-card reveal">
+
+      <small>WHO I AM</small>
+
+      <h2>
+        Curious mind.<br>
+        Practical builder.
+      </h2>
+
+      <p>
+        I'm Pallavi Varigonda, a B.Tech student at Sai University.
+        I'm building a strong foundation in programming, Data
+        Structures & Algorithms, data analytics and Artificial
+        Intelligence / Machine Learning.
+      </p>
+
+      <p>
+        I enjoy creating projects that solve practical problems
+        while continuously improving my technical knowledge,
+        problem-solving ability and communication skills.
+      </p>
+
+    </article>
+
+
+    <article class="card quote-card reveal">
+
+      <span class="quote">
+        “
+      </span>
+
+      <h3>
+        Learn consistently.<br>
+        Build intentionally.<br>
+        Grow every day.
+      </h3>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skills" class="section">
+
+  <div class="section-heading">
+    <span>02</span>
+    <h2>Skills</h2>
+  </div>
+
+
+  <div class="bento skills-grid">
+
+    <article class="card skills-card reveal">
+
+      <small>TECHNICAL TOOLKIT</small>
+
+      <div class="skills-list">
+
+        <div class="skill">
+          <div class="skill-icon">Py</div>
+          <strong>Python</strong>
+          <small>Programming</small>
         </div>
 
-        <h3>
-          EV Dashboard
-        </h3>
-
-        <p>
-          Real-time Electric Vehicle Dashboard and
-          ADAS Warning System project exploring
-          intelligent vehicle technologies.
-        </p>
-
-        <a href="#">
-          View Project ↗
-        </a>
-
-      </div>
-
-
-      <div class="project">
-
-        <div class="project-number">
-          03
+        <div class="skill">
+          <div class="skill-icon">C</div>
+          <strong>C</strong>
+          <small>Programming</small>
         </div>
 
-        <h3>
-          Future Project
-        </h3>
+        <div class="skill">
+          <div class="skill-icon">DS</div>
+          <strong>DSA</strong>
+          <small>Problem Solving</small>
+        </div>
 
-        <p>
-          More experiments and projects in AI,
-          Data Science and Web Development coming soon.
-        </p>
+        <div class="skill">
+          <div class="skill-icon">PB</div>
+          <strong>Power BI</strong>
+          <small>Data Analytics</small>
+        </div>
 
-        <a href="#contact">
-          Stay Tuned ↗
-        </a>
+        <div class="skill">
+          <div class="skill-icon">GH</div>
+          <strong>GitHub</strong>
+          <small>Version Control</small>
+        </div>
 
-      </div>
-
-
-    </div>
-
-  </section>
-
-
-  <!-- EDUCATION -->
-
-  <section id="education">
-
-    <div class="section-number">
-      04 — EDUCATION
-    </div>
-
-    <h2 class="section-title">
-      My Journey.
-    </h2>
-
-
-    <div class="education">
-
-
-      <div class="edu-item">
-
-        <span>2025 — PRESENT</span>
-
-        <h3>
-          B.Tech — Sai University
-        </h3>
-
-        <p>
-          Computing & Data Science / AIML
-        </p>
+        <div class="skill">
+          <div class="skill-icon">X</div>
+          <strong>Excel</strong>
+          <small>Data Analysis</small>
+        </div>
 
       </div>
 
+    </article>
 
-      <div class="edu-item">
 
-        <span>HIGHER SECONDARY</span>
+    <article class="card learning-card reveal">
 
-        <h3>
-          Narayana
-        </h3>
+      <small>CURRENTLY LEARNING</small>
 
-        <p>
-          Higher Secondary Education
-        </p>
+      <h2>
+        Artificial Intelligence
+        & Machine Learning
+      </h2>
+
+      <p>
+        Strengthening Python, mathematics, data handling,
+        machine learning concepts and real-world project
+        development.
+      </p>
+
+      <div class="progress">
+        <span></span>
+      </div>
+
+      <small>
+        Always learning · Always building
+      </small>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+
+<section id="projects" class="section">
+
+  <div class="section-heading">
+
+    <span>03</span>
+
+    <h2>Featured Projects</h2>
+
+  </div>
+
+
+  <div class="projects-grid">
+
+
+    <!-- Project 1 -->
+
+    <article class="card project-card reveal">
+
+      <div class="project-header">
+
+        <span>01</span>
+
+        <span>↗</span>
 
       </div>
 
+      <div class="project-category">
+        C · DSA · File Handling
+      </div>
 
-    </div>
+      <h2>
+        Agriculture Monitoring
+      </h2>
 
-  </section>
+      <p>
+        Agriculture Monitoring & Farm Resource Management
+        System designed to manage farm resources using
+        programming, CRUD operations and file handling.
+      </p>
+
+      <a href="https://github.com/pallaviv-18/Agriculture__Monitoring"
+         target="_blank">
+
+        View GitHub →
+
+      </a>
+
+    </article>
 
 
-  <!-- CONTACT -->
+    <!-- Project 2 -->
 
-  <section id="contact" class="contact">
+    <article class="card project-card reveal">
 
-    <div class="section-number">
-      05 — CONTACT
-    </div>
+      <div class="project-header">
+
+        <span>02</span>
+
+        <span>↗</span>
+
+      </div>
+
+      <div class="project-category">
+        Resource Management
+      </div>
+
+      <h2>
+        Office Resource Asset Management
+      </h2>
+
+      <p>
+        A project for organizing and managing office resources
+        and assets through a structured digital management
+        workflow.
+      </p>
+
+      <a href="https://github.com/pallaviv-18/office-resource-Asset-management"
+         target="_blank">
+
+        View GitHub →
+
+      </a>
+
+    </article>
+
+
+    <!-- Project 3 -->
+
+    <article class="card project-card reveal">
+
+      <div class="project-header">
+
+        <span>03</span>
+
+        <span>↗</span>
+
+      </div>
+
+      <div class="project-category">
+        Innovation · Development
+      </div>
+
+      <h2>
+        Future Gen
+      </h2>
+
+      <p>
+        A technology-focused project exploring an innovative
+        idea and developing it into a practical solution.
+      </p>
+
+      <a href="https://github.com/pallaviv-18/FUTURE-GEN"
+         target="_blank">
+
+        View GitHub →
+
+      </a>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- ================= EDUCATION ================= -->
+
+<section id="education" class="section">
+
+  <div class="section-heading">
+
+    <span>04</span>
 
     <h2>
-      Let's build<br>
-      something.
+      Education & Certifications
+    </h2>
+
+  </div>
+
+
+  <div class="bento education-grid">
+
+
+    <!-- Education -->
+
+    <article class="card education-card reveal">
+
+      <small>
+        2025 — PRESENT
+      </small>
+
+      <h2>
+        Sai University
+      </h2>
+
+      <p>
+        B.Tech
+      </p>
+
+      <div class="cgpa">
+
+        <strong>8.5</strong>
+
+        <span>
+          Current CGPA
+        </span>
+
+      </div>
+
+    </article>
+
+
+    <!-- Certifications -->
+
+    <article class="card certifications reveal">
+
+      <small>
+        CERTIFICATIONS & ACTIVITIES
+      </small>
+
+
+      <div class="certificate">
+
+        <strong>
+          HackerRank
+        </strong>
+
+        <span>
+          Programming & Coding
+        </span>
+
+      </div>
+
+
+      <div class="certificate">
+
+        <strong>
+          ICAT
+        </strong>
+
+        <span>
+          Qualified Assessment
+        </span>
+
+      </div>
+
+
+      <div class="certificate">
+
+        <strong>
+          Workshops
+        </strong>
+
+        <span>
+          Power BI · Web Development · n8n
+        </span>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- ================= RESUME ================= -->
+
+<section class="section">
+
+  <div class="card resume-card reveal">
+
+    <div>
+
+      <small>MY RESUME</small>
+
+      <h2>
+        Want to know more<br>
+        about my journey?
+      </h2>
+
+    </div>
+
+
+    <a href="resume.pdf"
+       download
+       class="primary-button">
+
+      Download Resume ↓
+
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="section">
+
+  <div class="card contact-card reveal">
+
+    <small>
+      05 · CONTACT
+    </small>
+
+    <h2>
+      Let's build something
+      <span>meaningful.</span>
     </h2>
 
     <p>
-      Have an idea, project or opportunity?
-      Let's connect.
+      Have an opportunity, project idea or simply want
+      to connect? I'd love to hear from you.
     </p>
 
 
-    <div class="socials">
+    <div class="contact-links">
 
-      <a href="mailto:yourmail@gmail.com">
-        Email ↗
+      <a href="mailto:vpallavi2132008@gmail.com">
+        📧 Email
       </a>
 
-      <a
-        href="https://github.com/pallaviv-18"
-        target="_blank">
-        GitHub ↗
+      <a href="https://github.com/pallaviv-18"
+         target="_blank">
+        GitHub
       </a>
 
-      <a
-        href="https://linkedin.com/"
-        target="_blank">
-        LinkedIn ↗
+      <a href="https://www.linkedin.com/in/pallavi-varigonda-20a8513aa/"
+         target="_blank">
+        LinkedIn
       </a>
 
     </div>
 
-  </section>
+  </div>
+
+</section>
+
+</main>
 
 
-  <!-- FOOTER -->
+<!-- ================= FOOTER ================= -->
 
-  <footer>
+<footer>
 
-    <span>
-      © 2026 Pallavi
-    </span>
+  <span>
+    © <span id="year"></span> Pallavi Varigonda
+  </span>
 
-    <span>
-      Designed & Built with Code
-    </span>
+  <span>
+    B.Tech Student · AI/ML Enthusiast
+  </span>
 
-  </footer>
+</footer>
 
+
+<script src="script.js"></script>
 
 </body>
 </html>
